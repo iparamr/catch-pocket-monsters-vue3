@@ -59,12 +59,25 @@ const emit = defineEmits(['find', 'ignore', 'throw', 'pokedex', 'quit']);
 </template>
 
 <style scoped lang="scss">
-.controls { display: grid; gap: 12px; }
-.buttons { display: grid; gap: 10px; }
-.row { display: grid; gap: 10px; }
+.controls {
+    display: grid;
+    gap: 12px;
+}
+.buttons {
+    display: grid;
+    gap: 10px;
+}
+.row {
+    display: grid;
+    gap: 10px;
+}
 
 @media (min-width: 520px) {
-  .buttons { grid-template-columns: repeat(3, 1fr); }
-  .row { grid-template-columns: 1fr 1fr; }
+    .buttons {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .row {
+        grid-template-columns: 1fr 1fr;
+    }
 }
 </style>

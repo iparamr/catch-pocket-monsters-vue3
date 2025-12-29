@@ -101,33 +101,35 @@ async function handleStart() {
 
 <style scoped lang="scss">
 .home {
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
 }
 
 .hero {
-  display: grid;
-  gap: 14px;
-  justify-items: center;
-  text-align: center;
+    display: grid;
+    gap: 14px;
+    justify-items: center;
+    text-align: center;
 }
 
 .title {
-  margin: 0;
-  font-size: clamp(2rem, 5vw, 3.25rem);
-  transition: transform 450ms ease, font-size 450ms ease;
+    margin: 0;
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    transition:
+        transform 450ms ease,
+        font-size 450ms ease;
 }
 
 .hero--started .title {
-  font-size: clamp(1.4rem, 3vw, 2rem);
-  transform: translateY(-22vh);
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    transform: translateY(-22vh);
 }
 
 .form {
-  width: min(520px, 100%);
-  display: grid;
-  gap: 12px;
-  text-align: left;
+    width: min(520px, 100%);
+    display: grid;
+    gap: 12px;
+    text-align: left;
 }
 </style>

@@ -37,7 +37,7 @@ defineProps({
 .vf {
     display: grid;
     gap: 10px;
-    border: 2px solid rgba(243, 244, 246, 0.25); // required visible border
+    border: 2px solid var(--border);
 }
 
 .h {

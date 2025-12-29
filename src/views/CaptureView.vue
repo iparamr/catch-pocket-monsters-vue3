@@ -1,4 +1,5 @@
 <script setup>
+import { didThrowFail, randomGen1Id, shouldRunAway } from '@/utils/gameLogic';
 import { computed, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { useGameStore } from '@/stores/gameStore';
@@ -18,10 +19,6 @@ const canThrow = computed(() => game.encounter !== null);
 
 const isQuitOpen = ref(false);
 const isLoading = ref(false);
-
-function randomGen1Id() {
-    return Math.floor(Math.random() * 151) + 1;
-}
 
 async function onFind() {
     try {
@@ -54,13 +51,21 @@ function onThrow() {
     game.log(`${game.trainerName} throws a ball at ${p.name}.`);
 
     // 1 in 3 chance of failure (=> 2/3 success)
-    const didFail = Math.floor(Math.random() * 3) === 0;
+    const didFail = didThrowFail();
 
     if (!didFail) {
         game.log(`Success! You caught ${p.name}.`);
         game.catchPokemon(p);
         game.clearEncounter();
         return;
+    } else {
+        game.registerFailure();
+        game.log(`Oh no! ${p.name} broke free.`);
+
+        if (shouldRunAway(game.encounterFailures)) {
+            game.log(`${p.name} ran away!`);
+            game.clearEncounter();
+        }
     }
 
     // failed throw
@@ -210,7 +215,7 @@ function confirmQuit() {
 .modalOverlay {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.55);
+    background: var(--overlay);
     display: grid;
     place-items: center;
     padding: 16px;
@@ -219,7 +224,9 @@ function confirmQuit() {
 .modal {
     width: min(520px, 100%);
     display: grid;
-    gap: 10px;
+    gap: 12px;
+    background: var(--panel-solid);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
 }
 
 .mh {
