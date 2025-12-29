@@ -1,9 +1,7 @@
-<script setup>
-import { RouterView } from 'vue-router';
-</script>
-
 <template>
-    <RouterView />
+    <router-view />
 </template>
 
-<style scoped lang="scss"></style>
+<style scoped>
+/* Intentionally empty — layout handled per-view */
+</style>
