@@ -90,7 +90,7 @@ async function handleStart() {
                         >. You can continue.
                     </p>
 
-                    <button class="button" type="submit">
+                    <button class="btn" type="submit">
                         {{ startLabel }}
                     </button>
                 </form>
@@ -101,83 +101,33 @@ async function handleStart() {
 
 <style scoped lang="scss">
 .home {
-    min-height: 100vh;
-    display: grid;
-    place-items: center;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
 }
 
 .hero {
-    display: grid;
-    gap: 16px;
-    justify-items: center;
-    text-align: center;
-    padding: 32px 0;
-    transition: padding 450ms ease;
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+  text-align: center;
 }
 
 .title {
-    font-size: clamp(2rem, 5vw, 3.25rem);
-    line-height: 1.05;
-    margin: 0;
-    transition:
-        transform 450ms ease,
-        font-size 450ms ease,
-        opacity 450ms ease;
-}
-
-.subtitle {
-    margin: 0;
-    color: var(--muted);
-    max-width: 52ch;
-}
-
-.form {
-    width: min(520px, 100%);
-    display: grid;
-    gap: 12px;
-    text-align: left;
-}
-
-.label {
-    font-weight: 600;
-}
-
-.input {
-    width: 100%;
-    padding: 10px 12px;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    background: rgba(0, 0, 0, 0.25);
-    color: var(--text);
-}
-
-.hint {
-    margin: 0;
-    color: var(--muted);
-    font-size: 0.95rem;
-}
-
-.button {
-    border: 0;
-    border-radius: 12px;
-    padding: 10px 14px;
-    background: rgba(96, 165, 250, 0.95);
-    color: #071225;
-    font-weight: 700;
-    cursor: pointer;
-}
-
-.button:active {
-    transform: translateY(1px);
-}
-
-.hero--started {
-    padding-top: 8px;
-    padding-bottom: 8px;
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  transition: transform 450ms ease, font-size 450ms ease;
 }
 
 .hero--started .title {
-    font-size: clamp(1.4rem, 3vw, 2rem);
-    transform: translateY(-22vh);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  transform: translateY(-22vh);
+}
+
+.form {
+  width: min(520px, 100%);
+  display: grid;
+  gap: 12px;
+  text-align: left;
 }
 </style>
